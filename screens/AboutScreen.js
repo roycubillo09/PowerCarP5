@@ -4,172 +4,256 @@ import { Ionicons } from '@expo/vector-icons';
 
 export default function AboutScreen({ navigation }) {
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <ScrollView style={styles.container}>
+    <SafeAreaView style={{ flex: 1, backgroundColor:'#0f172a' }}>
+      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => (navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home'))}>
-            <Ionicons name="arrow-back" size={24} color="#007bff" />
+          <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+            <Ionicons name="arrow-back" size={24} color="#fff" />
           </TouchableOpacity>
-          <Text style={[styles.headerText, { color: '#000' }]}>Nuestra Historia</Text>
+
+          <Text style={styles.headerText}>Nuestra Historia</Text>
         </View>
 
-        <Text style={[styles.title, { color: '#000' }]}>
-          Sobre Power<Text style={{ color: 'red' }}>CAR</Text>
+        <Text style={styles.title}>
+          Sobre Power<Text style={{ color: '#ff3b30' }}>CAR</Text>
         </Text>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: '#000' }]}>Nuestra Misión</Text>
-          <Text style={[styles.text, { color: '#000' }]}>
-            En PowerCAR, nos comprometemos a proporcionar servicios de reparación y mantenimiento automotriz de la más alta calidad. Nuestro equipo de profesionales certificados trabaja con las mejores tecnologías para garantizar que tu vehículo esté en perfecto estado.
+          <Text style={styles.sectionTitle}>Nuestra Misión</Text>
+
+          <Text style={styles.text}>
+            En PowerCAR, nos comprometemos a proporcionar servicios de reparación y mantenimiento automotriz de la más alta calidad.
+            Nuestro equipo de profesionales certificados trabaja con las mejores tecnologías para garantizar que tu vehículo esté en perfecto estado.
           </Text>
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: '#000' }]}>Nuestros Valores</Text>
+          <Text style={styles.sectionTitle}>Nuestros Valores</Text>
+
           <View style={styles.valueItem}>
-            <Ionicons name="shield-checkmark" size={24} color="#ff4500" />
-            <Text style={[styles.valueText, { color: '#000' }]}>Calidad: Garantizamos el mejor servicio</Text>
+            <View style={styles.iconContainer}>
+              <Image source={require('../assets/history/calidad.png')} style={styles.valueImage}/>
+            </View>
+            <Text style={styles.valueText}>
+              <Text style={styles.bold}>Calidad:</Text> Garantizamos el mejor servicio
+            </Text>
           </View>
+
           <View style={styles.valueItem}>
-            <Ionicons name="people" size={24} color="#ff4500" />
-            <Text style={[styles.valueText, { color: '#000' }]}>Profesionalismo: Equipo capacitado y certificado</Text>
+            <View style={styles.iconContainer}>
+              <Image source={require('../assets/history/profesionalismo.png')} style={styles.valueImage}/>
+            </View>
+            <Text style={styles.valueText}>
+              <Text style={styles.bold}>Profesionalismo:</Text> Equipo capacitado y certificado
+            </Text>
           </View>
+
           <View style={styles.valueItem}>
-            <Ionicons name="time" size={24} color="#ff4500" />
-            <Text style={[styles.valueText, { color: '#000' }]}>Puntualidad: Entrega en el tiempo acordado</Text>
+            <View style={styles.iconContainer}>
+              <Image source={require('../assets/history/puntualidad.png')} style={styles.valueImage}/>
+            </View>
+            <Text style={styles.valueText}>
+              <Text style={styles.bold}>Puntualidad:</Text> Entrega en el tiempo acordado
+            </Text>
           </View>
+
           <View style={styles.valueItem}>
-            <Ionicons name="cash" size={24} color="#ff4500" />
-            <Text style={[styles.valueText, { color: '#000' }]}>Precios justos: Transparencia en nuestros costos</Text>
+            <View style={styles.iconContainer}>
+              <Image source={require('../assets/history/precio.png')} style={styles.valueImage}/>
+            </View>
+            <Text style={styles.valueText}>
+              <Text style={styles.bold}>Precios justos:</Text> Transparencia en nuestros costos
+            </Text>
           </View>
+
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: '#000' }]}>Nuestro Equipo</Text>
-          <Text style={[styles.text, { color: '#000' }]}>
-            Contamos con un equipo de mecánicos expertos con más de 15 años de experiencia en el ramo automotriz. Nuestros profesionales se mantienen constantemente actualizados con las últimas tecnologías y técnicas de reparación.
+          <Text style={styles.sectionTitle}>Nuestro Equipo</Text>
+
+          <Text style={styles.text}>
+            Contamos con un equipo de mecánicos expertos con más de 15 años de experiencia en el ramo automotriz.
+            Nuestros profesionales se mantienen constantemente actualizados con las últimas tecnologías y técnicas de reparación.
           </Text>
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: '#000' }]}>Servicios Destacados</Text>
-          <View style={styles.serviceList}>
-            <Text style={[styles.serviceItem, { color: '#000' }]}>✓ Mantenimiento general</Text>
-            <Text style={[styles.serviceItem, { color: '#000' }]}>✓ Diagnóstico computarizado</Text>
-            <Text style={[styles.serviceItem, { color: '#000' }]}>✓ Reparación de motores</Text>
-            <Text style={[styles.serviceItem, { color: '#000' }]}>✓ Sistema de frenos</Text>
-            <Text style={[styles.serviceItem, { color: '#000' }]}>✓ Suspensión y alineación</Text>
-            <Text style={[styles.serviceItem, { color: '#000' }]}>✓ Sistema eléctrico</Text>
+          <Text style={styles.sectionTitle}>Servicios Destacados</Text>
+
+          <View style={styles.serviceItem}>
+            <Image source={require('../assets/history/check.png')} style={styles.checkIcon}/>
+            <Text style={styles.serviceText}>Mantenimiento general</Text>
           </View>
+
+          <View style={styles.serviceItem}>
+            <Image source={require('../assets/history/check.png')} style={styles.checkIcon}/>
+            <Text style={styles.serviceText}>Diagnóstico computarizado</Text>
+          </View>
+
+          <View style={styles.serviceItem}>
+            <Image source={require('../assets/history/check.png')} style={styles.checkIcon}/>
+            <Text style={styles.serviceText}>Reparación de motores</Text>
+          </View>
+
+          <View style={styles.serviceItem}>
+            <Image source={require('../assets/history/check.png')} style={styles.checkIcon}/>
+            <Text style={styles.serviceText}>Sistema de frenos</Text>
+          </View>
+
+          <View style={styles.serviceItem}>
+            <Image source={require('../assets/history/check.png')} style={styles.checkIcon}/>
+            <Text style={styles.serviceText}>Suspensión y alineación</Text>
+          </View>
+
+          <View style={styles.serviceItem}>
+            <Image source={require('../assets/history/check.png')} style={styles.checkIcon}/>
+            <Text style={styles.serviceText}>Sistema eléctrico</Text>
+          </View>
+
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: '#000' }]}>Ubicación y Contacto</Text>
-          <Text style={[styles.text, { color: '#000' }]}>
-            <Ionicons name="location" size={16} color="#ff4500" /> San José, Costa Rica
+          <Text style={styles.sectionTitle}>Ubicación y Contacto</Text>
+
+          <Text style={styles.text}>
+            <Ionicons name="location" size={16} color="#ff3b30" /> San José, Costa Rica
           </Text>
-          <Text style={[styles.text, { color: '#000' }]}>
-            <Ionicons name="call" size={16} color="#ff4500" /> Tel: 8888-8888
+
+          <Text style={styles.text}>
+            <Ionicons name="call" size={16} color="#ff3b30" /> Tel: 8888-8888
           </Text>
-          <Text style={[styles.text, { color: '#000' }]}>
-            <Ionicons name="mail" size={16} color="#ff4500" /> Email: taller@powercar.com
+
+          <Text style={styles.text}>
+            <Ionicons name="mail" size={16} color="#ff3b30" /> Email: taller@powercar.com
           </Text>
         </View>
 
-        <TouchableOpacity style={styles.contactBtn} onPress={() => navigation.navigate('Contact')}>
-          <Text style={[styles.contactText, { color: '#000' }]}>Contáctanos</Text>
+        <TouchableOpacity
+          style={styles.contactBtn}
+          onPress={() => navigation.navigate('Contact')}
+        >
+          <Text style={styles.contactText}>Contáctanos</Text>
         </TouchableOpacity>
 
         <View style={{ height: 40 }} />
+
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    padding: 20
-  },
 
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 20
-  },
+container:{
+flex:1,
+backgroundColor:'#0f172a',
+padding:20
+},
 
-  headerText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#000',
-    marginLeft: 10
-  },
+header:{
+flexDirection:'row',
+alignItems:'center',
+marginBottom:20
+},
 
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#000',
-    textAlign: 'center',
-    marginBottom: 30
-  },
+headerText:{
+fontSize:24,
+fontWeight:'bold',
+marginLeft:10,
+color:'#fff'
+},
 
-  section: {
-    marginBottom: 25,
-    padding: 15,
-    backgroundColor: '#f9f9f9',
-    borderRadius: 10
-  },
+title:{
+fontSize:28,
+fontWeight:'bold',
+textAlign:'center',
+marginBottom:30,
+color:'#fff'
+},
 
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 10
-  },
+section:{
+marginBottom:25,
+padding:15,
+backgroundColor:'#1e293b',
+borderRadius:12
+},
 
-  text: {
-    fontSize: 16,
-    color: '#000',
-    lineHeight: 24
-  },
+sectionTitle:{
+fontSize:20,
+fontWeight:'bold',
+marginBottom:12,
+color:'#ff3b30'
+},
 
-  valueItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-    paddingVertical: 8
-  },
+text:{
+fontSize:16,
+lineHeight:24,
+color:'#cbd5f5'
+},
 
-  valueText: {
-    fontSize: 16,
-    color: '#000',
-    marginLeft: 12,
-    flex: 1
-  },
+valueItem:{
+flexDirection:'row',
+alignItems:'center',
+marginBottom:20
+},
 
-  serviceList: {
-    marginTop: 10
-  },
+iconContainer:{
+backgroundColor:'#fff',
+width:50,
+height:50,
+borderRadius:12,
+alignItems:'center',
+justifyContent:'center',
+marginRight:16
+},
 
-  serviceItem: {
-    fontSize: 16,
-    color: '#000',
-    marginVertical: 6,
-    lineHeight: 22
-  },
+valueImage:{
+width:28,
+height:28,
+resizeMode:'contain'
+},
 
-  contactBtn: {
-    backgroundColor: '#28a745',
-    padding: 15,
-    borderRadius: 10,
-    alignItems: 'center',
-    marginBottom: 20
-  },
+valueText:{
+fontSize:16,
+flex:1,
+color:'#fff'
+},
 
-  contactText: {
-    color: '#000',
-    fontWeight: 'bold',
-    fontSize: 16
-  }
+bold:{
+fontWeight:'bold'
+},
+
+serviceItem:{
+flexDirection:'row',
+alignItems:'center',
+marginBottom:10
+},
+
+serviceText:{
+color:'#cbd5f5',
+fontSize:16
+},
+
+checkIcon:{
+width:18,
+height:18,
+marginRight:10,
+resizeMode:'contain'
+},
+
+contactBtn:{
+backgroundColor:'#ff3b30',
+padding:15,
+borderRadius:12,
+alignItems:'center',
+marginTop:10
+},
+
+contactText:{
+color:'#fff',
+fontWeight:'bold',
+fontSize:16
+}
+
 });
